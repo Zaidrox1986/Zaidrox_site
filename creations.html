@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAIDROX — Mes Créations</title>
+  <meta name="description" content="Découvrez les créations et projets de ZAIDROX." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--magenta" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="ZAIDROX Accueil">
+        <svg class="z-logo z-logo--sm" viewBox="0 0 120 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="zGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4FF" />
+              <stop offset="50%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#EC4899" />
+            </linearGradient>
+          </defs>
+          <path d="M12 12H92V26L20 60V45L62 24L12 26V12Z" fill="url(#zGradNav)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+          <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zGradNav)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+        </svg>
+        <span class="brand__name">ZAIDROX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#qui-je-suis">Qui je suis</a>
+        <a href="creations.html" style="color: var(--text);">Créations</a>
+        <a href="bluesky.html">Bluesky</a>
+        <a href="index.html#reseaux">Réseaux</a>
+        <a href="index.html#contact" class="btn btn--sm btn--outline">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html#qui-je-suis" class="mobile-link">Qui je suis</a>
+    <a href="creations.html" class="mobile-link">Créations</a>
+    <a href="bluesky.html" class="mobile-link">Bluesky</a>
+    <a href="index.html#reseaux" class="mobile-link">Réseaux</a>
+    <a href="index.html#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">Portfolio &amp; Projets</span>
+          <h1 class="section__title">Mes <span class="gradient-text">Créations</span></h1>
+          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;">
+            Un espace dédié à mes projets, jeux et créations numériques.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="glass-card reveal" style="grid-column: 1 / -1; max-width: 620px; padding: 28px;">
+            <div class="puck-preview" aria-hidden="true" style="position: relative; height: 220px; border-radius: 16px; margin-bottom: 24px; overflow: hidden; background: radial-gradient(circle at 25% 50%, rgba(0, 212, 255, 0.22), transparent 50%), radial-gradient(circle at 75% 50%, rgba(236, 72, 153, 0.22), transparent 50%), #070711; border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.08);">
+              <span style="position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(6, 6, 12, 0.8); border: 1px solid rgba(0, 212, 255, 0.45); color: var(--cyan); backdrop-filter: blur(8px);">
+                Bêta 0.9.0
+              </span>
+              <svg viewBox="0 0 440 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                <defs>
+                  <linearGradient id="puckTrail" x1="120" y1="100" x2="235" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00D4FF" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.7" />
+                  </linearGradient>
+                </defs>
+                <!-- Terrain -->
+                <rect x="20" y="18" width="400" height="164" rx="18" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+                <line x1="220" y1="18" x2="220" y2="182" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="220" cy="100" r="36" stroke="rgba(139, 92, 246, 0.35)" stroke-width="2" />
+                <!-- Buts -->
+                <path d="M20 68V132" stroke="#00D4FF" stroke-width="5" stroke-linecap="round" />
+                <path d="M420 68V132" stroke="#EC4899" stroke-width="5" stroke-linecap="round" />
+                <!-- Traînée du palet -->
+                <line x1="120" y1="100" x2="235" y2="100" stroke="url(#puckTrail)" stroke-width="8" stroke-linecap="round" />
+                <!-- Raquettes -->
+                <circle cx="88" cy="100" r="22" fill="rgba(0,212,255,0.22)" stroke="#00D4FF" stroke-width="3.5" />
+                <circle cx="88" cy="100" r="8" fill="#00D4FF" />
+                <circle cx="352" cy="100" r="22" fill="rgba(236,72,153,0.22)" stroke="#EC4899" stroke-width="3.5" />
+                <circle cx="352" cy="100" r="8" fill="#EC4899" />
+                <!-- Palet -->
+                <circle cx="235" cy="100" r="11" fill="#F3F4F8" stroke="#00D4FF" stroke-width="2.5" />
+              </svg>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0; font-size: 1.45rem;">PUCK RUSH</h3>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-display);">Arcade • Néon • IA</span>
+            </div>
+
+            <p style="margin-bottom: 24px;">
+              Un jeu d'arcade rapide et nerveux dans une ambiance néon. Affronte l'IA ou enchaîne les réflexes sur la glace digitale !
+            </p>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+              <a href="PUCK RUSH/index.html" class="btn btn--primary">Jouer à Puck Rush →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. Tous droits réservés.</p>
+      <a href="#top" class="footer__top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

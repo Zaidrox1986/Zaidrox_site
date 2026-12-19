@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#06060C" />
+  <defs>
+    <linearGradient id="zFavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 11)">
+    <path d="M12 12H92V26L20 60V45L62 24L12 26V12Z" fill="url(#zFavGrad)" stroke="#E8F4FF" stroke-width="1.5" stroke-linejoin="miter" />
+    <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zFavGrad)" stroke="#E8F4FF" stroke-width="1.5" stroke-linejoin="miter" />
+  </g>
+</svg>

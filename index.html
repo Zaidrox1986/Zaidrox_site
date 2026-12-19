@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAIDROX — Gaming • Tech • Création</title>
+  <meta name="description" content="Site officiel de ZAIDROX. Découvrez mon univers, mon setup, mes réseaux et mes dernières créations." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient background glow -->
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--magenta" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="ZAIDROX Accueil">
+        <!-- Logo Z inspiré de l'emblème mural -->
+        <svg class="z-logo z-logo--sm" viewBox="0 0 120 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="zGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4FF" />
+              <stop offset="50%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#EC4899" />
+            </linearGradient>
+          </defs>
+          <path d="M12 12H92V26L20 60V45L62 24L12 26V12Z" fill="url(#zGradNav)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+          <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zGradNav)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+        </svg>
+        <span class="brand__name">ZAIDROX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#qui-je-suis">Qui je suis</a>
+        <a href="creations.html">Créations</a>
+        <a href="bluesky.html">Bluesky</a>
+        <a href="#reseaux">Réseaux</a>
+        <a href="#contact" class="btn btn--sm btn--outline">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#qui-je-suis" class="mobile-link">Qui je suis</a>
+    <a href="creations.html" class="mobile-link">Créations</a>
+    <a href="bluesky.html" class="mobile-link">Bluesky</a>
+    <a href="#reseaux" class="mobile-link">Réseaux</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="badge">
+            <span class="badge__dot"></span>
+            Gaming • Tech • Création
+          </div>
+          <h1 class="hero__title">
+            <span class="gradient-text">ZAIDROX</span> — Gaming, Tech &amp; Création
+          </h1>
+          <p class="hero__subtitle">
+            Un univers où se rencontrent ma passion du gaming, ma curiosité pour la technologie et mon envie de créer. Ici, je partage mes découvertes, mes projets et mes expériences.
+          </p>
+          <div class="hero__actions">
+            <a href="#reseaux" class="btn btn--primary">Me suivre</a>
+            <a href="#qui-je-suis" class="btn btn--ghost">Qui je suis</a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="avatar-ring">
+            <img src="assets/avatar.jpg" alt="Portrait de ZAIDROX dans son setup néon" class="avatar-ring__img" />
+          </div>
+          <!-- Floating Z Emblem -->
+          <div class="floating-emblem" aria-hidden="true">
+            <svg class="z-logo z-logo--md" viewBox="0 0 120 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="zGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00D4FF" />
+                  <stop offset="50%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#EC4899" />
+                </linearGradient>
+              </defs>
+              <path d="M12 12H92V26L20 60V45L62 24L12 26V12Z" fill="url(#zGradHero)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+              <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zGradHero)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qui je suis -->
+    <section class="section" id="qui-je-suis">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">01 / Qui je suis</span>
+          <h2 class="section__title">Qui se cache derrière <span class="gradient-text">ZAIDROX</span> ?</h2>
+        </div>
+
+        <div class="about-card reveal">
+          <div class="about-card__media">
+            <img src="assets/banner.jpg" alt="Setup gaming ZAIDROX avec logo Z lumineux" loading="lazy" />
+          </div>
+          <div class="about-card__body">
+            <p>
+              Derrière <strong>ZAIDROX</strong>, il y a un passionné de jeux vidéo, de technologie et de création numérique.
+            </p>
+            <p>
+              J'aime jouer, découvrir de nouveaux univers, explorer différents styles de jeux et partager mes découvertes.
+            </p>
+            <p>
+              Je m'intéresse également au développement et à la création de projets personnels. J'aime expérimenter, apprendre de nouvelles choses et donner vie à des idées, simplement par curiosité et par envie de créer.
+            </p>
+            <p>
+              Ce site est un espace personnel où je rassemble tout cela, à mon rythme, sans thème imposé.
+            </p>
+            <p><strong>Bienvenue dans mon univers !</strong></p>
+            <blockquote class="personal-quote">
+              « Toujours curieux de découvrir, apprendre et essayer quelque chose de nouveau. »
+            </blockquote>
+            <div class="stats-row">
+              <div class="stat">
+                <span class="stat__value gradient-text">Gaming</span>
+                <span class="stat__label">Jeux &amp; découvertes</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value gradient-text">Tech</span>
+                <span class="stat__label">Technologie &amp; numérique</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value gradient-text">Création</span>
+                <span class="stat__label">Projets &amp; expériences</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réseaux -->
+    <section class="section" id="reseaux">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">02 / Communauté</span>
+          <h2 class="section__title">Rejoins <span class="gradient-text">ZAIDROX</span></h2>
+        </div>
+
+        <div class="social-grid reveal">
+          <a href="https://www.youtube.com/channel/UCdq3MB9U1h8GrVLFMgZ4R5A" target="_blank" rel="noopener noreferrer" class="social-card social-card--youtube" aria-label="YouTube ZAIDROX">
+            <span class="social-card__name">YouTube</span>
+            <span class="social-card__handle">Chaîne officielle</span>
+          </a>
+          <a href="https://www.tiktok.com/@zaidrox_tiktok" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="TikTok ZAIDROX">
+            <span class="social-card__name">TikTok</span>
+            <span class="social-card__handle">@zaidrox_tiktok</span>
+          </a>
+          <a href="https://www.twitch.tv/zaidrox_live" target="_blank" rel="noopener noreferrer" class="social-card social-card--twitch" aria-label="Twitch ZAIDROX">
+            <span class="social-card__name">Twitch</span>
+            <span class="social-card__handle">@zaidrox_live</span>
+          </a>
+          <a href="https://bsky.app/profile/zaidrox.bsky.social" target="_blank" rel="noopener noreferrer" class="social-card social-card--bluesky" aria-label="Bluesky ZAIDROX">
+            <span class="social-card__name">Bluesky</span>
+            <span class="social-card__handle">@zaidrox.bsky.social</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-box__logo" aria-hidden="true">
+            <svg class="z-logo z-logo--lg" viewBox="0 0 120 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="zGradCta" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00D4FF" />
+                  <stop offset="50%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#EC4899" />
+                </linearGradient>
+              </defs>
+              <path d="M12 12H92V26L20 60V45L62 24L12 26V12Z" fill="url(#zGradCta)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+              <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zGradCta)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
+            </svg>
+          </div>
+          <h2>Un projet, une collab ?</h2>
+          <p>Envoie-moi un message directement via le formulaire ci-dessous.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Pseudo / Nom</label>
+                <input type="text" id="contactName" name="name" placeholder="Ton pseudo ou nom" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="ton@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Ton message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Envoyer le message</button>
+            <span class="copy-feedback" id="formFeedback" role="status" aria-live="polite"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. Tous droits réservés.</p>
+      <a href="#top" class="footer__top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

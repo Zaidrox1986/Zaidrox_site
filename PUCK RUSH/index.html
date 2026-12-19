@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>PUCK RUSH — Air Hockey</title>
+  <meta name="description" content="PUCK RUSH, a fast-paced air hockey game you can play right in your browser.">
+  <meta name="theme-color" content="#05070e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23050a14' stroke='%232ee6ff' stroke-width='4'/><circle cx='32' cy='32' r='14' fill='%232ee6ff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="hud">
+      <div class="score-pill ai">
+        <span class="who">CPU</span>
+        <span class="pts" id="score-ai">0</span>
+      </div>
+
+      <div class="brand">
+        <span class="brand-main">PUCK</span><span class="brand-accent">RUSH</span>
+        <span class="brand-sub">AIR HOCKEY</span>
+      </div>
+
+      <div class="score-pill player">
+        <span class="who">YOU</span>
+        <span class="pts" id="score-player">0</span>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="720" height="1080" aria-label="Air hockey table"></canvas>
+
+      <button class="sound-btn" id="sound-btn" type="button" aria-label="Mute sound" title="Sound">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+          <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path class="wave" d="M18 6a8.5 8.5 0 0 1 0 12"/>
+          <path class="mute" d="m16 9 5 6M21 9l-5 6"/>
+        </svg>
+      </button>
+
+      <div class="overlay hidden" id="overlay" aria-hidden="true"></div>
+    </div>
+
+    <footer class="footer">
+      <span class="hint">Move your mouse · hold left click on a slow puck to aim</span>
+      <span><kbd>Space</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+    </footer>
+  </main>
+
+  <noscript>PUCK RUSH needs JavaScript to run.</noscript>
+
+  <script src="music.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
