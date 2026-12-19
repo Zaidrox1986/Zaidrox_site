@@ -65,6 +65,7 @@ if (contactForm && formFeedback) {
 }
 
 // Flux automatique des 3 derniers posts Bluesky
+const isSafeUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url);
 const bskyFeedEl = document.getElementById('blueskyFeed');
 if (bskyFeedEl) {
   const actor = bskyFeedEl.dataset.actor || 'zaidrox.bsky.social';
@@ -195,7 +196,7 @@ if (bskyFeedEl) {
           card.appendChild(carousel);
         }
 
-        if (external && external.uri) {
+        if (external && isSafeUrl(external.uri)) {
           const extCard = document.createElement('a');
           extCard.className = 'bsky-ext-card';
           extCard.href = external.uri;
