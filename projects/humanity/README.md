@@ -24,6 +24,7 @@ Le site ZAIDROX reste à la racine du dépôt et n'est jamais modifié par le pi
 | `projects/humanity/earth.js` | Scène Three.js : Terre, nuages, atmosphère, points naissances/décès, sélection pays |
 | `projects/humanity/statistics.js` | Chargement des JSON, recherche pays, picking géographique, extrapolation |
 | `projects/humanity/i18n.js` | Dictionnaire français / anglais |
+| `projects/humanity/music.js` | Musique d'ambiance douce générée en Web Audio (aucun fichier audio, aucune requête) |
 | `projects/humanity/script.js` | Orchestration de l'interface (compteurs, panneaux, recherche, modale Sources) |
 | `projects/humanity/scripts/build-data.mjs` | Pipeline de données (Node.js 18+, zéro dépendance npm) |
 | `projects/humanity/data/*.json` | Données publiées, générées automatiquement (ne pas éditer à la main) |
@@ -54,6 +55,20 @@ que sous `projects/humanity/` sur GitHub Pages. Three.js r128 est chargé depuis
   des naissances (ou décès) annuelles d'un pays, répartie de façon déterministe autour
   de ses villes Natural Earth, proportionnellement à leur population. Répartition
   **illustrative** : aucun événement réel n'est localisé.
+
+### Musique d'ambiance
+
+`music.js` génère une musique ambient douce directement dans le navigateur (Web Audio
+API) : nappe chaleureuse et évolutive (cordes feutrées, chœur stéréo, filtre qui respire),
+basse profonde, halo aérien, souffle discret et large réverbération synthétique, pensée
+pour laisser place au calme et à la contemplation. Aucun fichier audio n'est téléchargé
+et aucune requête réseau n'est effectuée ; aucune mélodie rétro ni note percussive.
+
+Le bouton haut-parleur de la barre de contrôle (à droite, avec le zoom) active ou
+désactive la musique ; le choix est mémorisé dans `localStorage` (`humanity.music`).
+Activée par défaut, la musique démarre à la première interaction (clic, touche ou
+tactile) pour respecter la politique d'autoplay des navigateurs, puis se met en pause
+quand l'onglet est masqué.
 
 ---
 

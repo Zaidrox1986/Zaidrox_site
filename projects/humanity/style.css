@@ -647,6 +647,67 @@ body {
     transform: scale(0.95);
 }
 
+/* Ambient music toggle: speaker icon with waves when enabled, crossed out when off */
+.music-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(210, 230, 255, 0.72);
+}
+
+.music-btn:hover {
+    color: #fff;
+}
+
+.music-btn .music-wave,
+.music-btn .music-mute {
+    transition: opacity 0.25s ease;
+}
+
+.music-btn .music-wave {
+    opacity: 0;
+}
+
+.music-btn .music-mute {
+    opacity: 1;
+}
+
+.music-btn.is-on {
+    color: #eaf8ff;
+    border-color: rgba(127, 216, 255, 0.6);
+    background: rgba(0, 150, 225, 0.2);
+}
+
+.music-btn.is-on .music-wave {
+    opacity: 0.9;
+}
+
+.music-btn.is-on .music-mute {
+    opacity: 0;
+}
+
+.music-btn.is-playing {
+    box-shadow: 0 0 18px rgba(0, 200, 255, 0.35);
+}
+
+.music-btn.is-playing .music-wave {
+    animation: musicWave 2.8s ease-in-out infinite;
+}
+
+.music-btn.is-playing .music-wave--outer {
+    animation-delay: 0.35s;
+}
+
+@keyframes musicWave {
+    0%, 100% {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 /* --------------------------------------------------------------------------
    Country info panel
    -------------------------------------------------------------------------- */
@@ -1305,7 +1366,8 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .live-pulse {
+    .live-pulse,
+    .music-btn.is-playing .music-wave {
         animation: none;
     }
 

@@ -109,8 +109,19 @@
             <p class="search-hint" id="search-hint" data-i18n="search.hint">Cliquez sur un pays du globe ou recherchez-le.</p>
         </div>
 
-        <!-- Zoom / reset controls -->
+        <!-- Music + zoom / reset controls -->
         <div class="controls">
+            <button id="music-toggle" class="control-btn music-btn" type="button"
+                    aria-label="Activer ou désactiver la musique d'ambiance" aria-pressed="true"
+                    title="Activer ou désactiver la musique d'ambiance"
+                    data-i18n-aria="music.toggle" data-i18n-title="music.toggle">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+                    <path class="music-wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="music-wave music-wave--outer" d="M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="music-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </button>
             <button id="zoom-in" class="control-btn" aria-label="Zoom in">+</button>
             <button id="zoom-out" class="control-btn" aria-label="Zoom out">−</button>
             <button id="reset-view" class="control-btn" aria-label="Reset view">⟲</button>
@@ -152,6 +163,7 @@
     <script src="i18n.js"></script>
     <script src="earth.js"></script>
     <script src="statistics.js"></script>
+    <script src="music.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

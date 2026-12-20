@@ -8,6 +8,7 @@ const I18N = {
     'doc.title': 'HUMANITY — Le pouls de la vie humaine',
     'slogan': 'LE POULS DE LA VIE HUMAINE',
     'lang.aria': 'Choisir la langue',
+    'music.toggle': 'Activer ou désactiver la musique d\'ambiance',
 
     'world.title': 'Le pouls du monde',
     'world.badge': 'Estimation ONU {year}',
@@ -93,6 +94,7 @@ const I18N = {
     'doc.title': 'HUMANITY — The pulse of human life',
     'slogan': 'THE PULSE OF HUMAN LIFE',
     'lang.aria': 'Choose language',
+    'music.toggle': 'Turn ambient music on or off',
 
     'world.title': 'The pulse of the world',
     'world.badge': 'UN estimate {year}',
