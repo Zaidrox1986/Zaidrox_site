@@ -232,3 +232,50 @@ if (bskyFeedEl) {
         '<div class="glass-card bsky-status">Impossible de charger les posts Bluesky pour le moment.</div>';
     });
 }
+
+/* ---------- Lien actif dans la navbar (page & scroll-spy) ---------- */
+(function () {
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a:not(.btn)'));
+  if (!navLinks.length) return;
+
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+
+  if (path === 'creations.html' || path === 'bluesky.html') {
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      link.classList.toggle('is-active', href.endsWith(path));
+    });
+    return;
+  }
+
+  const sectionIds = ['qui-je-suis', 'reseaux'];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  function setActiveSection(id) {
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      link.classList.toggle('is-active', Boolean(id) && href === `#${id}`);
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (visible.length) {
+        setActiveSection(visible[0].target.id);
+      } else if (window.scrollY < 200) {
+        setActiveSection(null);
+      }
+    },
+    { rootMargin: '-30% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+})();

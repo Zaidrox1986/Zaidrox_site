@@ -41,10 +41,26 @@
     post: '#dff6ff',
   };
 
+  // Difficulty profiles.
+  // - speed / react / err: mallet speed, delay between decisions, positioning noise.
+  // - anticipate: how much of the puck's future travel the keeper predicts (1 = full prediction).
+  // - aimErr: random aiming deviation on strikes in radians (0 = perfect aim).
+  // - stepDeg / refine: coarse or fine search of the strike planner.
+  // - maxBounces: bank shots allowed by the planner (0 = direct shots only).
+  // - guard: whether the AI gets the automatic own-goal escape / deflection saves.
   const DIFFICULTIES = {
-    easy:   { label: 'Easy',      speed: 520,  react: 0.24, err: 95, name: 'Rookie' },
-    normal: { label: 'Normal',    speed: 780,  react: 0.12, err: 50, name: 'Rival' },
-    hard:   { label: 'Hard',      speed: 1080, react: 0.05, err: 22, name: 'Machine' },
+    easy: {
+      label: 'Easy', speed: 340, react: 0.45, err: 520,
+      anticipate: 0.25, aimErr: 0.14, stepDeg: 18, refine: false, maxBounces: 0, guard: false, name: 'Rookie',
+    },
+    normal: {
+      label: 'Normal', speed: 780, react: 0.12, err: 50,
+      anticipate: 1, aimErr: 0, stepDeg: 9, refine: true, maxBounces: 2, guard: true, name: 'Rival',
+    },
+    hard: {
+      label: 'Hard', speed: 1080, react: 0.05, err: 22,
+      anticipate: 1, aimErr: 0, stepDeg: 6, refine: true, maxBounces: 2, guard: true, name: 'Machine',
+    },
   };
 
   const PLAYER_HOME = { x: W / 2, y: H - WALL - 178 };
@@ -1568,6 +1584,9 @@
 
     const path = computeAimPath(puck.x, puck.y, angle);
     if (path.goal) return null; // never shoot toward our own net
+    // Lower difficulties stick to direct shots (rail escapes for a pinned puck are still allowed).
+    const maxBounces = DIFFICULTIES[state.difficulty].maxBounces;
+    if (!topPinned && path.bounces.length > maxBounces) return null;
 
     let score;
     if (path.ownGoal) {
@@ -1593,18 +1612,26 @@
   }
 
   function aiPickStrikePlan() {
-    const stepDeg = state.difficulty === 'hard' ? 6 : state.difficulty === 'normal' ? 9 : 12;
+    const diff = DIFFICULTIES[state.difficulty];
     let best = null;
-    for (let deg = 0; deg < 360; deg += stepDeg) {
+    for (let deg = 0; deg < 360; deg += diff.stepDeg) {
       const cand = aiEvaluateStrike((deg * Math.PI) / 180);
       if (cand && (!best || cand.score > best.score)) best = cand;
     }
     if (!best) return null;
 
-    // Refine around the winner.
-    for (let off = -stepDeg; off <= stepDeg; off += 1.5) {
-      const cand = aiEvaluateStrike(best.angle + (off * Math.PI) / 180);
-      if (cand && cand.score > best.score) best = cand;
+    // Refine around the winner on Normal and Hard; Easy keeps the coarse grid.
+    if (diff.refine) {
+      for (let off = -diff.stepDeg; off <= diff.stepDeg; off += 1.5) {
+        const cand = aiEvaluateStrike(best.angle + (off * Math.PI) / 180);
+        if (cand && cand.score > best.score) best = cand;
+      }
+    }
+
+    // Lower difficulties add a random aiming deviation, kept only if the shot is still legal.
+    if (diff.aimErr > 0) {
+      const noisy = aiEvaluateStrike(best.angle + rand(-diff.aimErr, diff.aimErr));
+      if (noisy) best = noisy;
     }
 
     return {
@@ -1704,7 +1731,9 @@
         let ty;
         if (puck.y > defenseY + 10) {
           const t = (defenseY - puck.y) / puck.vy;
-          tx = puck.x + puck.vx * t;
+          const predictedX = puck.x + puck.vx * t;
+          // Easy tracks where the puck is now; Normal/Hard anticipate the full trajectory.
+          tx = puck.x + (predictedX - puck.x) * diff.anticipate;
           ty = defenseY;
         } else if (puck.y > WALL + MALLET_R) {
           // Already past the defensive line: get above it (goal side) so the hit sends
@@ -1855,6 +1884,7 @@
     // geometric push would send it into the net. Scoop it sideways and down instead.
     if (
       who === 'ai' &&
+      DIFFICULTIES[state.difficulty].guard &&
       ny < -0.05 &&
       puck.y < WALL + 132 &&
       Math.abs(puck.x - W / 2) < GOAL_HALF + PUCK_R
@@ -1917,7 +1947,7 @@
 
     // Deflection guard: if this contact would send the puck into our own net (directly
     // or after banking off a rail), deflect it down and wide instead.
-    if (who === 'ai' && state.mode === 'playing' && puck.vy < -40) {
+    if (who === 'ai' && DIFFICULTIES[state.difficulty].guard && state.mode === 'playing' && puck.vy < -40) {
       const future = computeAimPath(puck.x, puck.y, Math.atan2(puck.vy, puck.vx));
       if (future.goal) {
         const side = puck.x < W / 2 ? -1 : 1;

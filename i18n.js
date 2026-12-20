@@ -10,7 +10,7 @@
       // Navigation & Mobile menu
       'nav.about': 'Qui je suis',
       'nav.creations': 'Créations',
-      'nav.bluesky': 'Bluesky',
+      'nav.bluesky': 'Actus',
       'nav.socials': 'Réseaux',
       'nav.contact': 'Contact',
       'nav.menuOpen': 'Ouvrir le menu',
@@ -73,20 +73,47 @@
       'creations.puckDesc':
         "Un jeu d'arcade rapide et nerveux dans une ambiance néon. Affronte l'IA ou enchaîne les réflexes sur la glace digitale !",
       'creations.puckPlay': 'Jouer à Puck Rush →',
+      'creations.orbitAlpha': 'Alpha 0.9',
+      'creations.orbitTags': 'Roblox Studio • Survie • Sci-Fi',
+      'creations.orbitIntro':
+        "🌌 LA TERRE EST EN DANGER. LE TEMPS PRESSE. Un astéroïde gigantesque fonce droit sur la Terre. Échoué sur un astéroïde après le crash de ta navette spatiale, tu représentes le dernier espoir de l'humanité. Ta mission : survivre et sauver la planète !",
+      'creations.orbitTask1': "⚡ Répare les panneaux solaires et rétablis l'électricité.",
+      'creations.orbitTask2': '⛏️ Maintiens la foreuse en fonctionnement.',
+      'creations.orbitTask3': "💣 Transporte les caisses explosives jusqu'au site de forage.",
+      'creations.orbitTask4': "☄️ Survis aux catastrophes et aux dangers de l'astéroïde.",
+      'creations.orbitTask5': '🧬 Explore les ressources extraterrestres et découvre leurs secrets.',
+      'creations.orbitOutro':
+        "⏳ <strong>30 MINUTES POUR SAUVER LA TERRE.</strong> 💥 À la fin, une décision s'impose : déclencher la détonation… ou tout perdre ? <strong>SURVIVE. PREPARE. DETONATE.</strong>",
+      'creations.orbitMaturity': 'Maturité : Minimum • Âges + de 16',
+      'creations.orbitPlay': 'Jouer sur Roblox →',
+      'creations.orbitStore': 'Boutique',
+      'creations.orbitServers': 'Serveurs',
 
       // Bluesky page
       'bluesky.eyebrow': 'Flux en direct • @zaidrox.bsky.social',
       'bluesky.title': 'Derniers posts <span class="gradient-text">Bluesky</span>',
       'bluesky.subtitle':
         'Les 3 dernières publications de mon compte Bluesky, mises à jour automatiquement.',
-      'bluesky.loading': 'Chargement des derniers posts...'
+      'bluesky.loading': 'Chargement des derniers posts...',
+
+      // TikTok section
+      'tiktok.eyebrow': 'Vidéos • @zaidrox_tiktok',
+      'tiktok.title': 'Dernières vidéos <span class="gradient-text">TikTok</span>',
+      'tiktok.subtitle': 'Retrouve mes dernières vidéos TikTok directement ci-dessous.',
+      'tiktok.cta': 'Voir toutes mes vidéos sur TikTok →',
+
+      // YouTube section
+      'youtube.eyebrow': 'Vidéo • Chaîne YouTube',
+      'youtube.title': 'Dernière vidéo <span class="gradient-text">YouTube</span>',
+      'youtube.subtitle': 'Ma dernière vidéo publiée sur YouTube, mise à jour automatiquement.',
+      'youtube.cta': 'Voir la chaîne YouTube →'
     },
 
     en: {
       // Navigation & Mobile menu
       'nav.about': 'About',
       'nav.creations': 'Creations',
-      'nav.bluesky': 'Bluesky',
+      'nav.bluesky': 'Feed',
       'nav.socials': 'Socials',
       'nav.contact': 'Contact',
       'nav.menuOpen': 'Open menu',
@@ -149,13 +176,40 @@
       'creations.puckDesc':
         'A fast-paced arcade game in a neon atmosphere. Challenge the AI or test your reflexes on the digital ice!',
       'creations.puckPlay': 'Play Puck Rush →',
+      'creations.orbitAlpha': 'Alpha 0.9',
+      'creations.orbitTags': 'Roblox Studio • Survival • Sci-Fi',
+      'creations.orbitIntro':
+        '🌌 EARTH IS IN DANGER. TIME IS RUNNING OUT. A massive asteroid is hurtling straight toward Earth. Stranded on an asteroid after your space shuttle crashed, you are humanity’s last hope. Your mission: survive and save the planet!',
+      'creations.orbitTask1': '⚡ Repair the solar panels and restore power.',
+      'creations.orbitTask2': '⛏️ Keep the drill running.',
+      'creations.orbitTask3': '💣 Carry explosive crates to the drilling site.',
+      'creations.orbitTask4': '☄️ Survive disasters and asteroid hazards.',
+      'creations.orbitTask5': '🧬 Explore alien resources and uncover their secrets.',
+      'creations.orbitOutro':
+        '⏳ <strong>30 MINUTES TO SAVE EARTH.</strong> 💥 In the end, one choice remains: trigger the detonation… or lose everything? <strong>SURVIVE. PREPARE. DETONATE.</strong>',
+      'creations.orbitMaturity': 'Maturity: Minimal • Ages 16+',
+      'creations.orbitPlay': 'Play on Roblox →',
+      'creations.orbitStore': 'Store',
+      'creations.orbitServers': 'Servers',
 
       // Bluesky page
       'bluesky.eyebrow': 'Live feed • @zaidrox.bsky.social',
       'bluesky.title': 'Latest <span class="gradient-text">Bluesky</span> posts',
       'bluesky.subtitle':
         'The 3 latest posts from my Bluesky account, updated automatically.',
-      'bluesky.loading': 'Loading latest posts...'
+      'bluesky.loading': 'Loading latest posts...',
+
+      // TikTok section
+      'tiktok.eyebrow': 'Videos • @zaidrox_tiktok',
+      'tiktok.title': 'Latest <span class="gradient-text">TikTok</span> videos',
+      'tiktok.subtitle': 'Watch my latest TikTok videos directly below.',
+      'tiktok.cta': 'Watch all my videos on TikTok →',
+
+      // YouTube section
+      'youtube.eyebrow': 'Video • YouTube Channel',
+      'youtube.title': 'Latest <span class="gradient-text">YouTube</span> video',
+      'youtube.subtitle': 'My latest published YouTube video, updated automatically.',
+      'youtube.cta': 'Visit YouTube channel →'
     }
   };
 

@@ -38,7 +38,7 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="index.html#qui-je-suis" data-i18n="nav.about">Qui je suis</a>
         <a href="creations.html" style="color: var(--text);" data-i18n="nav.creations">Créations</a>
-        <a href="bluesky.html" data-i18n="nav.bluesky">Bluesky</a>
+        <a href="bluesky.html" data-i18n="nav.bluesky">Actus</a>
         <a href="index.html#reseaux" data-i18n="nav.socials">Réseaux</a>
         <a href="index.html#contact" class="btn btn--sm btn--outline" data-i18n="nav.contact">Contact</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -58,7 +58,7 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="index.html#qui-je-suis" class="mobile-link" data-i18n="nav.about">Qui je suis</a>
     <a href="creations.html" class="mobile-link" data-i18n="nav.creations">Créations</a>
-    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Bluesky</a>
+    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Actus</a>
     <a href="index.html#reseaux" class="mobile-link" data-i18n="nav.socials">Réseaux</a>
     <a href="index.html#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
     <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
@@ -78,9 +78,9 @@
           </p>
         </div>
 
-        <div class="cards-grid">
-          <article class="glass-card reveal" style="grid-column: 1 / -1; max-width: 620px; padding: 28px;">
-            <div class="puck-preview" aria-hidden="true" style="position: relative; height: 220px; border-radius: 16px; margin-bottom: 24px; overflow: hidden; background: radial-gradient(circle at 25% 50%, rgba(0, 212, 255, 0.22), transparent 50%), radial-gradient(circle at 75% 50%, rgba(236, 72, 153, 0.22), transparent 50%), #070711; border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.08);">
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch;">
+          <article class="glass-card reveal" style="padding: 28px; display: flex; flex-direction: column;">
+            <div class="puck-preview" aria-hidden="true" style="position: relative; aspect-ratio: 16 / 9; border-radius: 16px; margin-bottom: 24px; overflow: hidden; background: radial-gradient(circle at 25% 50%, rgba(0, 212, 255, 0.22), transparent 50%), radial-gradient(circle at 75% 50%, rgba(236, 72, 153, 0.22), transparent 50%), #070711; border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.08);">
               <span data-i18n="creations.puckBeta" style="position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(6, 6, 12, 0.8); border: 1px solid rgba(0, 212, 255, 0.45); color: var(--cyan); backdrop-filter: blur(8px);">
                 Bêta 0.9.0
               </span>
@@ -119,8 +119,48 @@
               Un jeu d'arcade rapide et nerveux dans une ambiance néon. Affronte l'IA ou enchaîne les réflexes sur la glace digitale !
             </p>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: auto; padding-top: 12px;">
               <a href="PUCK RUSH/index.html" class="btn btn--primary" data-i18n="creations.puckPlay">Jouer à Puck Rush →</a>
+            </div>
+          </article>
+
+          <article class="glass-card reveal" style="padding: 28px; display: flex; flex-direction: column;">
+            <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 16px; margin-bottom: 24px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.08);">
+              <img src="assets/last-orbit.jpg" alt="LAST ORBIT — Roblox Studio" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;" loading="lazy" />
+              <span data-i18n="creations.orbitAlpha" style="position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(6, 6, 12, 0.82); border: 1px solid rgba(0, 212, 255, 0.45); color: var(--cyan); backdrop-filter: blur(8px);">
+                Alpha 0.9
+              </span>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0; font-size: 1.45rem;">LAST ORBIT</h3>
+              <span data-i18n="creations.orbitTags" style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-display);">Roblox Studio • Survie • Sci-Fi</span>
+            </div>
+
+            <p style="margin-bottom: 12px;" data-i18n="creations.orbitIntro">
+              🌌 LA TERRE EST EN DANGER. LE TEMPS PRESSE. Un astéroïde gigantesque fonce droit sur la Terre. Échoué sur un astéroïde après le crash de ta navette spatiale, tu représentes le dernier espoir de l'humanité. Ta mission : survivre et sauver la planète !
+            </p>
+
+            <ul style="list-style: none; padding: 0; margin: 0 0 14px 0; display: grid; gap: 6px; font-size: 0.92rem; color: var(--text-muted);">
+              <li data-i18n="creations.orbitTask1">⚡ Répare les panneaux solaires et rétablis l'électricité.</li>
+              <li data-i18n="creations.orbitTask2">⛏️ Maintiens la foreuse en fonctionnement.</li>
+              <li data-i18n="creations.orbitTask3">💣 Transporte les caisses explosives jusqu'au site de forage.</li>
+              <li data-i18n="creations.orbitTask4">☄️ Survis aux catastrophes et aux dangers de l'astéroïde.</li>
+              <li data-i18n="creations.orbitTask5">🧬 Explore les ressources extraterrestres et découvre leurs secrets.</li>
+            </ul>
+
+            <p style="margin-bottom: 16px; font-size: 0.92rem;" data-i18n-html="creations.orbitOutro">
+              ⏳ <strong>30 MINUTES POUR SAUVER LA TERRE.</strong> 💥 À la fin, une décision s'impose : déclencher la détonation… ou tout perdre ? <strong>SURVIVE. PREPARE. DETONATE.</strong>
+            </p>
+
+            <div style="margin-bottom: 20px;">
+              <a href="https://www.roblox.com/fr/info/age-recommendations-policy?locale=fr_fr" target="_blank" rel="noopener noreferrer" data-i18n="creations.orbitMaturity" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: underline;">
+                Maturité : Minimum • Âges + de 16
+              </a>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 12px;">
+              <a href="https://www.roblox.com/fr/games/112322562791129/LAST-ORBIT" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-i18n="creations.orbitPlay">Jouer sur Roblox →</a>
             </div>
           </article>
         </div>

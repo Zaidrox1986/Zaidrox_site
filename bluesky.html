@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.bsky.app; connect-src 'self' https://public.api.bsky.app;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.tiktok.com https://*.tiktokcdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.bsky.app https://*.tiktokcdn.com https://i.ytimg.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.tiktok.com; connect-src 'self' https://public.api.bsky.app;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>ZAIDROX — Derniers posts Bluesky</title>
   <meta name="description" content="Les 3 derniers posts Bluesky de ZAIDROX, mis à jour automatiquement." />
@@ -38,7 +38,7 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="index.html#qui-je-suis" data-i18n="nav.about">Qui je suis</a>
         <a href="creations.html" data-i18n="nav.creations">Créations</a>
-        <a href="bluesky.html" style="color: var(--text);" data-i18n="nav.bluesky">Bluesky</a>
+        <a href="bluesky.html" style="color: var(--text);" data-i18n="nav.bluesky">Actus</a>
         <a href="index.html#reseaux" data-i18n="nav.socials">Réseaux</a>
         <a href="index.html#contact" class="btn btn--sm btn--outline" data-i18n="nav.contact">Contact</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -58,7 +58,7 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="index.html#qui-je-suis" class="mobile-link" data-i18n="nav.about">Qui je suis</a>
     <a href="creations.html" class="mobile-link" data-i18n="nav.creations">Créations</a>
-    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Bluesky</a>
+    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Actus</a>
     <a href="index.html#reseaux" class="mobile-link" data-i18n="nav.socials">Réseaux</a>
     <a href="index.html#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
     <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
@@ -83,7 +83,65 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="youtube" style="padding-top: 0;">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow" data-i18n="youtube.eyebrow">Vidéo • Chaîne YouTube</span>
+          <h2 class="section__title" data-i18n-html="youtube.title">Dernière vidéo <span class="gradient-text">YouTube</span></h2>
+          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;" data-i18n="youtube.subtitle">
+            Ma dernière vidéo publiée sur YouTube, mise à jour automatiquement.
+          </p>
+        </div>
+
+        <div class="glass-card reveal" style="padding: 24px;">
+          <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=UUdq3MB9U1h8GrVLFMgZ4R5A"
+              title="ZAIDROX YouTube"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+            ></iframe>
+          </div>
+          <div style="margin-top: 20px; text-align: center;">
+            <a href="https://www.youtube.com/@Zaidrox_Officiel" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-i18n="youtube.cta">
+              Voir la chaîne YouTube →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tiktok" style="padding-top: 0;">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow" data-i18n="tiktok.eyebrow">Vidéos • @zaidrox_tiktok</span>
+          <h2 class="section__title" data-i18n-html="tiktok.title">Dernières vidéos <span class="gradient-text">TikTok</span></h2>
+          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;" data-i18n="tiktok.subtitle">
+            Retrouve mes dernières vidéos TikTok directement ci-dessous.
+          </p>
+        </div>
+
+        <div class="glass-card reveal" style="padding: 24px; text-align: center;">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@zaidrox_tiktok" data-unique-id="zaidrox_tiktok" data-embed-type="creator" style="max-width: 780px; min-width: 288px; margin: 0 auto;">
+            <section>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@zaidrox_tiktok?refer=creator_embed">@zaidrox_tiktok</a>
+            </section>
+          </blockquote>
+          <div style="margin-top: 20px;">
+            <a href="https://www.tiktok.com/@zaidrox_tiktok" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-i18n="tiktok.cta">
+              Voir toutes mes vidéos sur TikTok →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script async src="https://www.tiktok.com/embed.js"></script>
 
   <footer class="footer">
     <div class="container footer__inner">
