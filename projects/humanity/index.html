@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HUMANITY — population, naissances et décès dans le monde, à partir des données officielles de l'ONU (World Population Prospects 2024), de la Banque mondiale et de Natural Earth.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self'; img-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>HUMANITY — Le pouls de la vie humaine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">HUMANITY</h1>
+            <p class="slogan" data-i18n="slogan">LE POULS DE LA VIE HUMAINE</p>
+        </header>
+
+        <!-- Language switch -->
+        <div class="lang-switch" role="group" aria-label="Langue / Language" data-i18n-aria="lang.aria">
+            <button type="button" id="lang-fr" class="lang-btn" data-lang="fr" lang="fr">FR</button>
+            <button type="button" id="lang-en" class="lang-btn" data-lang="en" lang="en">EN</button>
+        </div>
+
+        <!-- 3D Earth Container -->
+        <div id="earth-container"></div>
+
+        <!-- Left column: world pulse + legend -->
+        <div class="left-column">
+            <section id="world-panel" class="glass-panel world-panel" aria-labelledby="world-title">
+                <div class="panel-heading">
+                    <h2 id="world-title" data-i18n="world.title">Le pouls du monde</h2>
+                    <span class="badge badge-estimate" id="world-badge">—</span>
+                </div>
+
+                <div class="world-hero" id="world-hero">
+                    <span class="world-hero-label" data-i18n="world.population">Population mondiale</span>
+                    <span class="world-hero-value" id="world-population">—</span>
+                </div>
+
+                <div class="world-grid">
+                    <div class="world-stat">
+                        <span class="world-stat-label"><span class="dot dot-birth"></span><span data-i18n="world.birthsYear">Naissances / an</span></span>
+                        <span class="world-stat-value" id="world-births">—</span>
+                    </div>
+                    <div class="world-stat">
+                        <span class="world-stat-label"><span class="dot dot-death"></span><span data-i18n="world.deathsYear">Décès / an</span></span>
+                        <span class="world-stat-value" id="world-deaths">—</span>
+                    </div>
+                    <div class="world-stat">
+                        <span class="world-stat-label"><span class="dot dot-natural"></span><span data-i18n="world.naturalChange">Solde naturel / an</span></span>
+                        <span class="world-stat-value" id="world-natural">—</span>
+                    </div>
+                </div>
+
+                <div class="live-block">
+                    <div class="live-heading">
+                        <span class="live-pulse" aria-hidden="true"></span>
+                        <span data-i18n="world.sinceOpen">Depuis l'ouverture de cette page</span>
+                    </div>
+                    <div class="live-row">
+                        <span class="live-label"><span class="dot dot-birth"></span><span data-i18n="world.birthsSince">Naissances estimées</span></span>
+                        <span class="live-value live-value-birth" id="live-births">0</span>
+                    </div>
+                    <div class="live-row">
+                        <span class="live-label"><span class="dot dot-death"></span><span data-i18n="world.deathsSince">Décès estimés</span></span>
+                        <span class="live-value live-value-death" id="live-deaths">0</span>
+                    </div>
+                    <p class="live-rate" id="world-rate"></p>
+                </div>
+
+                <p class="disclaimer" id="world-disclaimer" data-i18n="world.disclaimer"></p>
+            </section>
+
+            <section id="legend" class="glass-panel legend" aria-labelledby="legend-title">
+                <h3 id="legend-title" data-i18n="legend.title">Points lumineux</h3>
+                <label class="legend-row">
+                    <input type="checkbox" id="toggle-births" checked data-i18n-aria="legend.hideBirths">
+                    <span class="dot dot-birth" aria-hidden="true"></span>
+                    <span class="legend-name" data-i18n="legend.births">Naissances estimées</span>
+                    <span class="legend-meta" id="legend-births-meta"></span>
+                </label>
+                <label class="legend-row">
+                    <input type="checkbox" id="toggle-deaths" checked data-i18n-aria="legend.hideDeaths">
+                    <span class="dot dot-death" aria-hidden="true"></span>
+                    <span class="legend-name" data-i18n="legend.deaths">Décès estimés</span>
+                    <span class="legend-meta" id="legend-deaths-meta"></span>
+                </label>
+                <p class="legend-note" data-i18n="legend.note"></p>
+                <p class="legend-coverage" id="legend-coverage"></p>
+            </section>
+        </div>
+
+        <!-- Country search -->
+        <div class="search-wrap" id="search-wrap">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                </svg>
+                <input id="country-search" type="text" autocomplete="off" spellcheck="false" role="combobox"
+                       aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+                       placeholder="Rechercher un pays…" data-i18n-placeholder="search.placeholder"
+                       aria-label="Rechercher un pays" data-i18n-aria="search.aria">
+                <button type="button" id="clear-search" class="clear-search hidden" aria-label="Effacer la recherche" data-i18n-aria="search.clear">×</button>
+            </div>
+            <ul id="search-results" class="search-results hidden" role="listbox" aria-label="Résultats de recherche" data-i18n-aria="search.results"></ul>
+            <p class="search-hint" id="search-hint" data-i18n="search.hint">Cliquez sur un pays du globe ou recherchez-le.</p>
+        </div>
+
+        <!-- Zoom / reset controls -->
+        <div class="controls">
+            <button id="zoom-in" class="control-btn" aria-label="Zoom in">+</button>
+            <button id="zoom-out" class="control-btn" aria-label="Zoom out">−</button>
+            <button id="reset-view" class="control-btn" aria-label="Reset view">⟲</button>
+        </div>
+
+        <!-- Country info panel -->
+        <aside id="info-panel" class="glass-panel info-panel hidden" aria-live="polite">
+            <button id="close-panel" class="close-btn" aria-label="Fermer le panneau" data-i18n-aria="panel.close">×</button>
+            <div class="country-head">
+                <h2 id="country-name">—</h2>
+                <span id="country-code" class="country-code"></span>
+            </div>
+            <div id="country-body"></div>
+        </aside>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-motto" data-i18n="footer.motto">Every birth. Every death. One planet.</p>
+            <p class="footer-meta">
+                <span data-i18n="footer.updated">Dernière mise à jour des données :</span>
+                <time id="last-updated">—</time>
+                <span class="footer-sep">·</span>
+                <button type="button" id="open-sources" class="link-btn" data-i18n="footer.sources">Sources &amp; méthode</button>
+            </p>
+        </footer>
+
+        <!-- Sources & method modal -->
+        <div id="sources-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sources-title">
+            <div class="modal-card glass-panel">
+                <button type="button" id="close-sources" class="close-btn" aria-label="Fermer" data-i18n-aria="sources.close">×</button>
+                <h2 id="sources-title" data-i18n="sources.title">Sources &amp; méthode</h2>
+                <div id="sources-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js from CDN (version and content pinned via SRI) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+    <script src="i18n.js"></script>
+    <script src="earth.js"></script>
+    <script src="statistics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

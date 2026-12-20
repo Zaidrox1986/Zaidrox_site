@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "wpp": {
+    "revision": "2024",
+    "etag": "\"0x8DD1BA9EBFD1565\"",
+    "lastModified": "Fri, 13 Dec 2024 19:11:17 GMT",
+    "contentLength": 16557272,
+    "retrievedAt": "2026-12-20T16:24:55.207Z"
+  },
+  "worldbank": {
+    "sourceLastUpdated": "2026-12-16",
+    "retrievedAt": "2026-12-20T16:25:39.886Z"
+  },
+  "places": {
+    "etag": "W/\"24590fcab549338ac737d2a270e74b9cb972a7bbb8d6e56b66778ed458d355db\"",
+    "lastModified": null,
+    "sha256": "5b81d76bf17543210fc9a503a1c7168dc9bad632c35553765910fcf33f3d5fa7",
+    "validator": {
+      "countries": 225,
+      "places": 7320
+    },
+    "retrievedAt": "2026-12-20T16:24:55.207Z"
+  },
+  "countries": {
+    "etag": "W/\"893670d8e67abde0a4c6a75cd9968d3cd4a555c4e46324c91aa671413bafebf2\"",
+    "lastModified": null,
+    "sha256": "af03892810cac6cabcf993fd1f9ce7ee1dcbb39792cb57e8f2da681ef1674ad3",
+    "validator": {
+      "features": 242,
+      "withIso": 242
+    },
+    "retrievedAt": "2026-12-20T16:24:55.207Z"
+  },
+  "lastRunAt": "2026-12-20T16:26:03.146Z",
+  "contentHash": "84f16719e4623f8cb26d6359408318b6e45fed8d415c192d32c66efd9ef9e5c3"
+}

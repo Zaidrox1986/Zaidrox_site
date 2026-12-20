@@ -66,6 +66,11 @@ if (contactForm && formFeedback) {
 
 // Flux automatique des 3 derniers posts Bluesky
 const isSafeUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url);
+const isSafeBlueskyImage = (url) => typeof url === 'string' && /^https:\/\/cdn\.bsky\.app\//i.test(url);
+const getBlueskyImageUrl = (img) => {
+  const candidates = [img && img.fullsize, img && img.thumb];
+  return candidates.find((url) => isSafeBlueskyImage(url)) || null;
+};
 const bskyFeedEl = document.getElementById('blueskyFeed');
 if (bskyFeedEl) {
   const actor = bskyFeedEl.dataset.actor || 'zaidrox.bsky.social';
@@ -100,8 +105,14 @@ if (bskyFeedEl) {
             })
           : '';
         const rkey = (post.uri || '').split('/').pop();
-        const postUrl = `https://bsky.app/profile/${actor}/post/${rkey}`;
-        const images = post.embed?.images || post.embed?.media?.images || [];
+        const postUrl = `https://bsky.app/profile/${encodeURIComponent(actor)}/post/${encodeURIComponent(rkey)}`;
+        const rawImages = post.embed?.images || post.embed?.media?.images || [];
+        const images = (Array.isArray(rawImages) ? rawImages : [])
+          .map((img, idx) => ({
+            src: getBlueskyImageUrl(img),
+            alt: img && img.alt ? String(img.alt) : `Image ${idx + 1} du post Bluesky`,
+          }))
+          .filter((img) => img.src);
         const external = post.embed?.external || post.embed?.media?.external || null;
 
         const card = document.createElement('article');
@@ -134,8 +145,8 @@ if (bskyFeedEl) {
         if (images.length === 1) {
           const imgEl = document.createElement('img');
           imgEl.className = 'bsky-post__img';
-          imgEl.src = images[0].fullsize || images[0].thumb;
-          imgEl.alt = images[0].alt || 'Image du post Bluesky';
+          imgEl.src = images[0].src;
+          imgEl.alt = images[0].alt;
           imgEl.loading = 'lazy';
           card.appendChild(imgEl);
         } else if (images.length > 1) {
@@ -151,8 +162,8 @@ if (bskyFeedEl) {
           images.forEach((img, idx) => {
             const slide = document.createElement('img');
             slide.className = 'bsky-carousel__slide';
-            slide.src = img.fullsize || img.thumb;
-            slide.alt = img.alt || `Image ${idx + 1} du post Bluesky`;
+            slide.src = img.src;
+            slide.alt = img.alt;
             slide.loading = 'lazy';
             track.appendChild(slide);
 
