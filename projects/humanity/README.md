@@ -66,9 +66,10 @@ et aucune requête réseau n'est effectuée ; aucune mélodie rétro ni note per
 
 Le bouton haut-parleur de la barre de contrôle (à droite, avec le zoom) active ou
 désactive la musique ; le choix est mémorisé dans `localStorage` (`humanity.music`).
-Activée par défaut, la musique démarre à la première interaction (clic, touche ou
-tactile) pour respecter la politique d'autoplay des navigateurs, puis se met en pause
-quand l'onglet est masqué.
+Activée par défaut, la musique tente de démarrer automatiquement dès l'ouverture de la
+page. Les navigateurs qui bloquent la lecture automatique sans interaction la font
+démarrer à la première action de l'utilisateur (clic, touche ou tactile) ; elle se met
+aussi en pause quand l'onglet est masqué.
 
 ---
 

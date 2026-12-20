@@ -13,9 +13,9 @@
  * network request and no third-party dependency. The music can be turned on or
  * off with the speaker button; the choice is remembered in localStorage.
  *
- * Browsers block audio before a user gesture: when enabled by default (or on a
- * later visit), playback starts on the first click / key press / touch. The
- * speaker button also starts it directly.
+ * When enabled, playback is attempted immediately on page load. Browsers that
+ * block audio before a user gesture keep the context suspended: playback then
+ * starts on the first click / key press / touch (or on the speaker button).
  */
 
 (function () {
@@ -142,7 +142,13 @@
             document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
             this.updateButton();
 
-            if (this.enabled) this.armForGesture();
+            if (this.enabled) {
+                // Try to start as soon as the page opens. When the browser blocks
+                // autoplay, the context stays suspended and the first interaction
+                // (click, key press or touch) starts the music instead.
+                this.startFromGesture();
+                if (!this.playing) this.armForGesture();
+            }
         }
 
         /* ------------------------------ Preferences ----------------------------- */
@@ -370,7 +376,7 @@
             compressor.knee.value = 18;
             compressor.ratio.value = 2.2;
             compressor.attack.value = 0.3;
-            compressor.release.value = 1.4;
+            compressor.release.value = 1.0;
             master.connect(compressor);
             compressor.connect(ctx.destination);
             session.master = master;
