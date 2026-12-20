@@ -843,8 +843,22 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .about-card__media img {
+    min-height: 200px;
+    max-height: 260px;
+  }
+
   .about-card__body {
-    padding: 28px;
+    padding: 22px 18px;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat__label {
+    white-space: normal;
   }
 }
 
