@@ -88,6 +88,11 @@
       'creations.orbitPlay': 'Jouer sur Roblox →',
       'creations.orbitStore': 'Boutique',
       'creations.orbitServers': 'Serveurs',
+      'creations.humanityBadge': 'Globe 3D',
+      'creations.humanityTags': '3D • Data • ONU',
+      'creations.humanityDesc':
+        "Le pouls de la vie humaine : un globe 3D interactif pour explorer la population mondiale, les naissances et les décès à partir des données officielles de l'ONU et de la Banque mondiale.",
+      'creations.humanityPlay': 'Découvrir HUMANITY →',
 
       // Bluesky page
       'bluesky.eyebrow': 'Flux en direct • @zaidrox.bsky.social',
@@ -191,6 +196,11 @@
       'creations.orbitPlay': 'Play on Roblox →',
       'creations.orbitStore': 'Store',
       'creations.orbitServers': 'Servers',
+      'creations.humanityBadge': '3D Globe',
+      'creations.humanityTags': '3D • Data • UN',
+      'creations.humanityDesc':
+        'The pulse of human life: an interactive 3D globe to explore world population, births, and deaths using official UN and World Bank data.',
+      'creations.humanityPlay': 'Explore HUMANITY →',
 
       // Bluesky page
       'bluesky.eyebrow': 'Live feed • @zaidrox.bsky.social',
