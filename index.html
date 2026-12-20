@@ -38,14 +38,18 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#qui-je-suis">Qui je suis</a>
-        <a href="creations.html">Créations</a>
-        <a href="bluesky.html">Bluesky</a>
-        <a href="#reseaux">Réseaux</a>
-        <a href="#contact" class="btn btn--sm btn--outline">Contact</a>
+        <a href="#qui-je-suis" data-i18n="nav.about">Qui je suis</a>
+        <a href="creations.html" data-i18n="nav.creations">Créations</a>
+        <a href="bluesky.html" data-i18n="nav.bluesky">Bluesky</a>
+        <a href="#reseaux" data-i18n="nav.socials">Réseaux</a>
+        <a href="#contact" class="btn btn--sm btn--outline" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menuOpen" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
@@ -54,11 +58,15 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="#qui-je-suis" class="mobile-link">Qui je suis</a>
-    <a href="creations.html" class="mobile-link">Créations</a>
-    <a href="bluesky.html" class="mobile-link">Bluesky</a>
-    <a href="#reseaux" class="mobile-link">Réseaux</a>
-    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#qui-je-suis" class="mobile-link" data-i18n="nav.about">Qui je suis</a>
+    <a href="creations.html" class="mobile-link" data-i18n="nav.creations">Créations</a>
+    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Bluesky</a>
+    <a href="#reseaux" class="mobile-link" data-i18n="nav.socials">Réseaux</a>
+    <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 
   <main>
@@ -66,19 +74,19 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content reveal">
-          <div class="badge">
+          <div class="badge" data-i18n="hero.badge">
             <span class="badge__dot"></span>
             Gaming • Tech • Création
           </div>
-          <h1 class="hero__title">
+          <h1 class="hero__title" data-i18n-html="hero.title">
             <span class="gradient-text">ZAIDROX</span> — Gaming, Tech &amp; Création
           </h1>
-          <p class="hero__subtitle">
+          <p class="hero__subtitle" data-i18n="hero.subtitle">
             Un univers où se rencontrent ma passion du gaming, ma curiosité pour la technologie et mon envie de créer. Ici, je partage mes découvertes, mes projets et mes expériences.
           </p>
           <div class="hero__actions">
-            <a href="#reseaux" class="btn btn--primary">Me suivre</a>
-            <a href="#qui-je-suis" class="btn btn--ghost">Qui je suis</a>
+            <a href="#reseaux" class="btn btn--primary" data-i18n="hero.ctaFollow">Me suivre</a>
+            <a href="#qui-je-suis" class="btn btn--ghost" data-i18n="hero.ctaAbout">Qui je suis</a>
           </div>
         </div>
 
@@ -108,8 +116,8 @@
     <section class="section" id="qui-je-suis">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">01 / Qui je suis</span>
-          <h2 class="section__title">Qui se cache derrière <span class="gradient-text">ZAIDROX</span> ?</h2>
+          <span class="section__eyebrow" data-i18n="about.eyebrow">01 / Qui je suis</span>
+          <h2 class="section__title" data-i18n-html="about.title">Qui se cache derrière <span class="gradient-text">ZAIDROX</span> ?</h2>
         </div>
 
         <div class="about-card reveal">
@@ -117,34 +125,34 @@
             <img src="assets/banner.jpg" alt="Setup gaming ZAIDROX avec logo Z lumineux" loading="lazy" />
           </div>
           <div class="about-card__body">
-            <p>
+            <p data-i18n-html="about.p1">
               Derrière <strong>ZAIDROX</strong>, il y a un passionné de jeux vidéo, de technologie et de création numérique.
             </p>
-            <p>
+            <p data-i18n="about.p2">
               J'aime jouer, découvrir de nouveaux univers, explorer différents styles de jeux et partager mes découvertes.
             </p>
-            <p>
+            <p data-i18n="about.p3">
               Je m'intéresse également au développement et à la création de projets personnels. J'aime expérimenter, apprendre de nouvelles choses et donner vie à des idées, simplement par curiosité et par envie de créer.
             </p>
-            <p>
+            <p data-i18n="about.p4">
               Ce site est un espace personnel où je rassemble tout cela, à mon rythme, sans thème imposé.
             </p>
-            <p><strong>Bienvenue dans mon univers !</strong></p>
-            <blockquote class="personal-quote">
+            <p data-i18n-html="about.welcome"><strong>Bienvenue dans mon univers !</strong></p>
+            <blockquote class="personal-quote" data-i18n="about.quote">
               « Toujours curieux de découvrir, apprendre et essayer quelque chose de nouveau. »
             </blockquote>
             <div class="stats-row">
               <div class="stat">
-                <span class="stat__value gradient-text">Gaming</span>
-                <span class="stat__label">Jeux &amp; découvertes</span>
+                <span class="stat__value gradient-text" data-i18n="about.stat1Value">Gaming</span>
+                <span class="stat__label" data-i18n-html="about.stat1Label">Jeux &amp; découvertes</span>
               </div>
               <div class="stat">
-                <span class="stat__value gradient-text">Tech</span>
-                <span class="stat__label">Technologie &amp; numérique</span>
+                <span class="stat__value gradient-text" data-i18n="about.stat2Value">Tech</span>
+                <span class="stat__label" data-i18n-html="about.stat2Label">Technologie &amp; numérique</span>
               </div>
               <div class="stat">
-                <span class="stat__value gradient-text">Création</span>
-                <span class="stat__label">Projets &amp; expériences</span>
+                <span class="stat__value gradient-text" data-i18n="about.stat3Value">Création</span>
+                <span class="stat__label" data-i18n-html="about.stat3Label">Projets &amp; expériences</span>
               </div>
             </div>
           </div>
@@ -156,14 +164,14 @@
     <section class="section" id="reseaux">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">02 / Communauté</span>
-          <h2 class="section__title">Rejoins <span class="gradient-text">ZAIDROX</span></h2>
+          <span class="section__eyebrow" data-i18n="socials.eyebrow">02 / Communauté</span>
+          <h2 class="section__title" data-i18n-html="socials.title">Rejoins <span class="gradient-text">ZAIDROX</span></h2>
         </div>
 
         <div class="social-grid reveal">
           <a href="https://www.youtube.com/channel/UCdq3MB9U1h8GrVLFMgZ4R5A" target="_blank" rel="noopener noreferrer" class="social-card social-card--youtube" aria-label="YouTube ZAIDROX">
             <span class="social-card__name">YouTube</span>
-            <span class="social-card__handle">Chaîne officielle</span>
+            <span class="social-card__handle" data-i18n="socials.ytHandle">Chaîne officielle</span>
           </a>
           <a href="https://www.tiktok.com/@zaidrox_tiktok" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="TikTok ZAIDROX">
             <span class="social-card__name">TikTok</span>
@@ -198,24 +206,24 @@
               <path d="M100 36V51L58 72H108V86H28V72L100 36Z" fill="url(#zGradCta)" stroke="#E8F4FF" stroke-width="1.2" stroke-linejoin="miter" />
             </svg>
           </div>
-          <h2>Un projet, une collab ?</h2>
-          <p>Envoie-moi un message directement via le formulaire ci-dessous.</p>
+          <h2 data-i18n="contact.title">Un projet, une collab ?</h2>
+          <p data-i18n="contact.subtitle">Envoie-moi un message directement via le formulaire ci-dessous.</p>
           <form class="contact-form" id="contactForm">
             <div class="form-row">
               <div class="form-group">
-                <label for="contactName">Pseudo / Nom</label>
-                <input type="text" id="contactName" name="name" placeholder="Ton pseudo ou nom" required />
+                <label for="contactName" data-i18n="contact.nameLabel">Pseudo / Nom</label>
+                <input type="text" id="contactName" name="name" placeholder="Ton pseudo ou nom" data-i18n-placeholder="contact.namePlaceholder" required />
               </div>
               <div class="form-group">
-                <label for="contactEmail">Email</label>
-                <input type="email" id="contactEmail" name="email" placeholder="ton@email.com" required />
+                <label for="contactEmail" data-i18n="contact.emailLabel">Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="ton@email.com" data-i18n-placeholder="contact.emailPlaceholder" required />
               </div>
             </div>
             <div class="form-group">
-              <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" rows="4" placeholder="Ton message..." required></textarea>
+              <label for="contactMessage" data-i18n="contact.msgLabel">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Ton message..." data-i18n-placeholder="contact.msgPlaceholder" required></textarea>
             </div>
-            <button type="submit" class="btn btn--primary">Envoyer le message</button>
+            <button type="submit" class="btn btn--primary" data-i18n="contact.submit">Envoyer le message</button>
             <span class="copy-feedback" id="formFeedback" role="status" aria-live="polite"></span>
           </form>
         </div>
@@ -225,11 +233,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. Tous droits réservés.</p>
-      <a href="#top" class="footer__top">Haut de page ↑</a>
+      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+      <a href="#top" class="footer__top" data-i18n="footer.top">Haut de page ↑</a>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

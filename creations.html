@@ -36,14 +36,18 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html#qui-je-suis">Qui je suis</a>
-        <a href="creations.html" style="color: var(--text);">Créations</a>
-        <a href="bluesky.html">Bluesky</a>
-        <a href="index.html#reseaux">Réseaux</a>
-        <a href="index.html#contact" class="btn btn--sm btn--outline">Contact</a>
+        <a href="index.html#qui-je-suis" data-i18n="nav.about">Qui je suis</a>
+        <a href="creations.html" style="color: var(--text);" data-i18n="nav.creations">Créations</a>
+        <a href="bluesky.html" data-i18n="nav.bluesky">Bluesky</a>
+        <a href="index.html#reseaux" data-i18n="nav.socials">Réseaux</a>
+        <a href="index.html#contact" class="btn btn--sm btn--outline" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menuOpen" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
@@ -52,20 +56,24 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="index.html#qui-je-suis" class="mobile-link">Qui je suis</a>
-    <a href="creations.html" class="mobile-link">Créations</a>
-    <a href="bluesky.html" class="mobile-link">Bluesky</a>
-    <a href="index.html#reseaux" class="mobile-link">Réseaux</a>
-    <a href="index.html#contact" class="mobile-link">Contact</a>
+    <a href="index.html#qui-je-suis" class="mobile-link" data-i18n="nav.about">Qui je suis</a>
+    <a href="creations.html" class="mobile-link" data-i18n="nav.creations">Créations</a>
+    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Bluesky</a>
+    <a href="index.html#reseaux" class="mobile-link" data-i18n="nav.socials">Réseaux</a>
+    <a href="index.html#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 
   <main>
     <section class="section">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Portfolio &amp; Projets</span>
-          <h1 class="section__title">Mes <span class="gradient-text">Créations</span></h1>
-          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;">
+          <span class="section__eyebrow" data-i18n-html="creations.eyebrow">Portfolio &amp; Projets</span>
+          <h1 class="section__title" data-i18n-html="creations.title">Mes <span class="gradient-text">Créations</span></h1>
+          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;" data-i18n="creations.subtitle">
             Un espace dédié à mes projets, jeux et créations numériques.
           </p>
         </div>
@@ -73,7 +81,7 @@
         <div class="cards-grid">
           <article class="glass-card reveal" style="grid-column: 1 / -1; max-width: 620px; padding: 28px;">
             <div class="puck-preview" aria-hidden="true" style="position: relative; height: 220px; border-radius: 16px; margin-bottom: 24px; overflow: hidden; background: radial-gradient(circle at 25% 50%, rgba(0, 212, 255, 0.22), transparent 50%), radial-gradient(circle at 75% 50%, rgba(236, 72, 153, 0.22), transparent 50%), #070711; border: 1px solid rgba(0, 212, 255, 0.3); box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.08);">
-              <span style="position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(6, 6, 12, 0.8); border: 1px solid rgba(0, 212, 255, 0.45); color: var(--cyan); backdrop-filter: blur(8px);">
+              <span data-i18n="creations.puckBeta" style="position: absolute; top: 14px; right: 14px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(6, 6, 12, 0.8); border: 1px solid rgba(0, 212, 255, 0.45); color: var(--cyan); backdrop-filter: blur(8px);">
                 Bêta 0.9.0
               </span>
               <svg viewBox="0 0 440 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
@@ -104,15 +112,15 @@
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap;">
               <h3 style="margin-bottom: 0; font-size: 1.45rem;">PUCK RUSH</h3>
-              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-display);">Arcade • Néon • IA</span>
+              <span data-i18n="creations.puckTags" style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-display);">Arcade • Néon • IA</span>
             </div>
 
-            <p style="margin-bottom: 24px;">
+            <p style="margin-bottom: 24px;" data-i18n="creations.puckDesc">
               Un jeu d'arcade rapide et nerveux dans une ambiance néon. Affronte l'IA ou enchaîne les réflexes sur la glace digitale !
             </p>
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-              <a href="PUCK RUSH/index.html" class="btn btn--primary">Jouer à Puck Rush →</a>
+              <a href="PUCK RUSH/index.html" class="btn btn--primary" data-i18n="creations.puckPlay">Jouer à Puck Rush →</a>
             </div>
           </article>
         </div>
@@ -122,11 +130,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. Tous droits réservés.</p>
-      <a href="#top" class="footer__top">Haut de page ↑</a>
+      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+      <a href="#top" class="footer__top" data-i18n="footer.top">Haut de page ↑</a>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

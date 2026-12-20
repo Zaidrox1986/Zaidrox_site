@@ -147,7 +147,7 @@
      État
      ------------------------------------------------------------ */
   const state = {
-    mode: 'menu',           // menu | playing | paused | goal | over
+    mode: 'menu',           // menu | playing | paused | goal | countdown | over
     difficulty: 'normal',
     muted: false,
     musicEnabled: true,
@@ -163,6 +163,9 @@
     winner: null,
     time: 0,
     timeScale: 1,
+    countdown: 0,
+    countdownLast: 0,
+    resumeMode: 'playing',
   };
 
   const puck = { x: W / 2, y: H / 2, vx: 0, vy: 0, trail: [] };
@@ -420,6 +423,12 @@
     sfxTone(196, 0.22, { type: 'sine', vol: 0.13, attack: 0.004, glideTo: 98, glideTime: 0.18 });
   }
 
+  function sfxCountdown(step) {
+    const freq = step === 1 ? 760 : step === 2 ? 620 : 500;
+    sfxTone(freq, 0.13, { type: 'triangle', vol: 0.085, attack: 0.002, glideTo: freq * 1.2, glideTime: 0.09, send: 0.1 });
+    sfxTone(freq * 2, 0.06, { type: 'sine', vol: 0.022, attack: 0.001, delay: 0.01, send: 0.08 });
+  }
+
   function sfxCatch() {
     // Soft "tock" when the slow puck sticks to the mallet.
     sfxTone(250, 0.09, { type: 'sine', vol: 0.075, attack: 0.002, glideTo: 170, glideTime: 0.07 });
@@ -629,6 +638,7 @@
     // Keep the score out of the way while the puck is in play.
     if (state.mode === 'playing') return 0.32;
     if (state.mode === 'goal') return 0.42;
+    if (state.mode === 'countdown') return 0.5;
     if (state.mode === 'paused') return 0.6;
     return 0.85;
   }
@@ -721,6 +731,7 @@
         <div class="menu-actions">
           <button type="button" class="btn primary" data-action="start">Play</button>
           <button type="button" class="btn ghost" data-action="options">Options</button>
+          <a class="btn ghost menu-link" href="../creations.html">← Back to site</a>
         </div>
         <p class="tip">Catch a slow puck with your mallet. Hold <strong>left click</strong> (or touch) to aim, release to shoot.</p>
       </div>
@@ -780,6 +791,8 @@
           <button type="button" class="btn primary" data-action="resume">Resume</button>
           <button type="button" class="btn ghost" data-action="menu">Menu</button>
         </div>
+        <p class="tip" style="margin-top:14px;">Press <strong>Esc</strong> to return to menu</p>
+        <a class="btn ghost menu-link" href="../creations.html" style="margin-top:10px;width:100%;">← Back to site</a>
       </div>
     `;
   }
@@ -799,6 +812,7 @@
           <button type="button" class="btn primary" data-action="restart">Play again</button>
           <button type="button" class="btn ghost" data-action="menu">Menu</button>
         </div>
+        <a class="btn ghost menu-link" href="../creations.html" style="margin-top:10px;width:100%;">← Back to site</a>
       </div>
     `;
   }
@@ -870,6 +884,20 @@
     puck.trail.length = 0;
   }
 
+  function beginCountdown(seconds, resumeMode) {
+    control.stuck = false;
+    cancelAim();
+    state.countdown = seconds;
+    state.countdownLast = Math.ceil(seconds);
+    state.resumeMode = resumeMode;
+    state.mode = 'countdown';
+    state.announce = null;
+    hideOverlay();
+    accumulator = 0;
+    sfxCountdown(state.countdownLast);
+    applyMusicVolume();
+  }
+
   function startGame() {
     state.scorePlayer = 0;
     state.scoreAI = 0;
@@ -879,17 +907,13 @@
     state.goalFlash = 0;
     state.shake = 0;
     state.announce = null;
+    state.postFlash = null;
     particles.length = 0;
 
     updateScoreUI();
     resetPositions();
     resetPuckAt(W / 2, H / 2);
-
-    state.mode = 'playing';
-    hideOverlay();
-    state.announce = { text: 'GO !', sub: null, color: COLORS.player, t: 0.8, dur: 0.8 };
-    sfxStart();
-    applyMusicVolume();
+    beginCountdown(3, 'playing');
   }
 
   function showMenu() {
@@ -1013,9 +1037,7 @@
     ai.plan = null;
 
     state.goalScorer = null;
-    state.mode = 'playing';
-    state.announce = { text: 'GO !', sub: null, color: COLORS.player, t: 0.7, dur: 0.7 };
-    applyMusicVolume();
+    beginCountdown(3, 'playing');
   }
 
   /* ------------------------------------------------------------
@@ -1299,7 +1321,11 @@
     } else if (code === 'KeyM' || key === 'm' || key === 'M') {
       toggleMute();
     } else if (code === 'Escape' || key === 'Escape' || key === 'Esc') {
-      if (state.mode === 'playing') pauseGame();
+      if (state.mode === 'playing') {
+        pauseGame();
+      } else if (state.mode === 'paused') {
+        showMenu();
+      }
     }
   });
 
@@ -3165,6 +3191,43 @@
     ctx.restore();
   }
 
+  function drawCountdown() {
+    if (state.mode !== 'countdown') return;
+
+    const value = Math.max(1, Math.ceil(state.countdown));
+    const stepProgress = value - state.countdown; // 0 at step start -> 1 at step end
+    const pulse = 1 + Math.max(0, 1 - stepProgress * 4.5) * 0.18;
+    const alpha = 0.35 + Math.max(0, 1 - stepProgress) * 0.65;
+
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Dim the rink slightly so the countdown reads clearly.
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = 'rgba(3, 8, 16, 0.22)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    ctx.globalAlpha = alpha;
+    ctx.scale(pulse, pulse);
+    ctx.shadowColor = COLORS.player;
+    ctx.shadowBlur = 42;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 132px Orbitron, sans-serif';
+    ctx.fillText(String(value), 0, -10);
+
+    ctx.globalAlpha = alpha * 0.9;
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = COLORS.player;
+    ctx.font = '700 24px Rajdhani, sans-serif';
+    ctx.fillText('GET READY', 0, 78);
+
+    ctx.restore();
+  }
+
   function drawGoalFlash() {
     if (state.goalFlash <= 0) return;
     const color = state.goalScorer === 'ai' ? COLORS.ai : COLORS.player;
@@ -3197,6 +3260,7 @@
     drawAimReticle();
     drawControlHint();
     drawPostFlash();
+    drawCountdown();
     drawAnnounce();
     ctx.restore();
 
@@ -3246,7 +3310,23 @@
       }
     }
 
-    if (state.mode === 'playing') {
+    if (state.mode === 'countdown') {
+      accumulator = 0;
+      // Let the player position their mallet during the countdown (no puck/AI physics).
+      updatePlayer(dt);
+      state.countdown -= dt;
+      const current = Math.max(1, Math.ceil(state.countdown));
+      if (current !== state.countdownLast && state.countdown > 0) {
+        state.countdownLast = current;
+        sfxCountdown(current);
+      }
+      if (state.countdown <= 0) {
+        state.mode = state.resumeMode || 'playing';
+        state.announce = { text: 'GO !', sub: null, color: COLORS.player, t: 0.7, dur: 0.7 };
+        sfxStart();
+        applyMusicVolume();
+      }
+    } else if (state.mode === 'playing') {
       accumulator += worldDt;
       let steps = 0;
       while (accumulator >= FIXED_DT && steps < 8 && state.mode === 'playing') {

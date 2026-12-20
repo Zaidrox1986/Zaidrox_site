@@ -218,6 +218,37 @@ canvas {
   display: block;
 }
 
+/* ---------- Bouton retour site ---------- */
+.back-btn {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(6, 12, 22, 0.68);
+  color: #cfe7ff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.back-btn:hover {
+  background: rgba(46, 230, 255, 0.14);
+  border-color: rgba(46, 230, 255, 0.4);
+}
+
+.back-btn:active {
+  transform: scale(0.94);
+}
+
 /* ---------- Overlay / menus ---------- */
 .overlay {
   position: absolute;
@@ -390,6 +421,12 @@ canvas {
   box-shadow: 0 0 24px rgba(255, 62, 165, 0.28), inset 0 0 18px rgba(255, 62, 165, 0.12);
 }
 
+.menu-link {
+  text-decoration: none;
+  font: 700 12px "Rajdhani", sans-serif;
+  letter-spacing: 0.06em;
+}
+
 .row {
   display: flex;
   gap: 10px;
@@ -543,15 +580,24 @@ canvas {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  row-gap: 6px;
+  column-gap: 16px;
   flex-wrap: wrap;
   font: 600 12px "Rajdhani", sans-serif;
   letter-spacing: 0.04em;
-  color: rgba(234, 244, 255, 0.4);
+  color: rgba(234, 244, 255, 0.45);
+  text-align: center;
 }
 
 .footer .hint {
-  color: rgba(46, 230, 255, 0.55);
+  flex-basis: 100%;
+  color: rgba(46, 230, 255, 0.6);
+}
+
+.footer > span:not(.hint) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 kbd {
@@ -565,8 +611,19 @@ kbd {
 
 /* ---------- Petits écrans ---------- */
 @media (max-width: 520px) {
+  body {
+    padding: 8px;
+  }
+
   .shell {
     gap: 8px;
+    width: clamp(260px, min(96vw, calc((100dvh - 120px) * 0.6667)), 520px);
+  }
+
+  .panel {
+    padding: 18px 16px;
+    max-height: 92%;
+    overflow-y: auto;
   }
 
   .brand-main,
@@ -588,13 +645,12 @@ kbd {
   }
 
   .footer {
-    gap: 10px;
+    gap: 6px;
     font-size: 11px;
   }
 
-  .footer .hint {
-    width: 100%;
-    text-align: center;
+  .footer > span:not(.hint) {
+    display: none;
   }
 }
 

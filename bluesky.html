@@ -36,14 +36,18 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html#qui-je-suis">Qui je suis</a>
-        <a href="creations.html">Créations</a>
-        <a href="bluesky.html" style="color: var(--text);">Bluesky</a>
-        <a href="index.html#reseaux">Réseaux</a>
-        <a href="index.html#contact" class="btn btn--sm btn--outline">Contact</a>
+        <a href="index.html#qui-je-suis" data-i18n="nav.about">Qui je suis</a>
+        <a href="creations.html" data-i18n="nav.creations">Créations</a>
+        <a href="bluesky.html" style="color: var(--text);" data-i18n="nav.bluesky">Bluesky</a>
+        <a href="index.html#reseaux" data-i18n="nav.socials">Réseaux</a>
+        <a href="index.html#contact" class="btn btn--sm btn--outline" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menuOpen" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
@@ -52,26 +56,30 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="index.html#qui-je-suis" class="mobile-link">Qui je suis</a>
-    <a href="creations.html" class="mobile-link">Créations</a>
-    <a href="bluesky.html" class="mobile-link">Bluesky</a>
-    <a href="index.html#reseaux" class="mobile-link">Réseaux</a>
-    <a href="index.html#contact" class="mobile-link">Contact</a>
+    <a href="index.html#qui-je-suis" class="mobile-link" data-i18n="nav.about">Qui je suis</a>
+    <a href="creations.html" class="mobile-link" data-i18n="nav.creations">Créations</a>
+    <a href="bluesky.html" class="mobile-link" data-i18n="nav.bluesky">Bluesky</a>
+    <a href="index.html#reseaux" class="mobile-link" data-i18n="nav.socials">Réseaux</a>
+    <a href="index.html#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 
   <main>
     <section class="section">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Flux en direct • @zaidrox.bsky.social</span>
-          <h1 class="section__title">Derniers posts <span class="gradient-text">Bluesky</span></h1>
-          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;">
+          <span class="section__eyebrow" data-i18n="bluesky.eyebrow">Flux en direct • @zaidrox.bsky.social</span>
+          <h1 class="section__title" data-i18n-html="bluesky.title">Derniers posts <span class="gradient-text">Bluesky</span></h1>
+          <p class="hero__subtitle" style="margin-top: 12px; margin-bottom: 0;" data-i18n="bluesky.subtitle">
             Les 3 dernières publications de mon compte Bluesky, mises à jour automatiquement.
           </p>
         </div>
 
         <div id="blueskyFeed" class="cards-grid" data-actor="zaidrox.bsky.social">
-          <div class="glass-card bsky-status">Chargement des derniers posts...</div>
+          <div class="glass-card bsky-status" data-i18n="bluesky.loading">Chargement des derniers posts...</div>
         </div>
       </div>
     </section>
@@ -79,11 +87,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. Tous droits réservés.</p>
-      <a href="#top" class="footer__top">Haut de page ↑</a>
+      <p>© <span id="year"></span> <strong>ZAIDROX</strong>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+      <a href="#top" class="footer__top" data-i18n="footer.top">Haut de page ↑</a>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
